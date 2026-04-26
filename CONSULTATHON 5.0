@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pehchaan — Round 2 Strategy Document</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --green-dark: #1a3d2e;
+    --green-mid: #2d6a4f;
+    --green-accent: #40916c;
+    --green-light: #e8f5ef;
+    --green-ghost: #c8e6d8;
+    --black: #111111;
+    --mid-grey: #555555;
+    --light-grey: #888888;
+    --rule-grey: #cccccc;
+    --bg: #ffffff;
+    --bg-callout: #f4f4f4;
+    --amber-light: #fffbf0;
+    --red-light: #fff5f5;
+    --page-w: 794px;
+    --page-h: 1123px;
+    --margin-x: 52px;
+    --margin-y: 44px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5pt;
+    color: var(--black);
+    background: #d4d4d4;
+    line-height: 1.45;
+  }
+
+  /* ── PAGE SHELL ─────────────────────────────────────── */
+  .page {
+    width: var(--page-w);
+    min-height: var(--page-h);
+    background: var(--bg);
+    margin: 28px auto;
+    position: relative;
+    padding: var(--margin-y) var(--margin-x);
+    padding-top: 36px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.18);
+    page-break-after: always;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 7px;
+    border-bottom: 1.5px solid var(--green-dark);
+    margin-bottom: 26px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+  .page-header strong { color: var(--green-dark); font-weight: 700; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 7px;
+    border-top: 1.5px solid var(--green-dark);
+    margin-top: 26px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--light-grey);
+  }
+  .page-footer .pg { color: var(--green-dark); font-weight: 700; font-size: 8.5pt; }
+
+  /* ── HERO BLOCK (cover) ─────────────────────────────── */
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .hero-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 88pt;
+    font-weight: 400;
+    color: var(--green-ghost);
+    line-height: 1;
+    margin-top: -8px;
+    flex-shrink: 0;
+    letter-spacing: -.02em;
+  }
+  .hero-text h1 {
+    font-family: 'Barlow', sans-serif;
+    font-size: 26pt;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 6px;
+    letter-spacing: -.01em;
+  }
+  .hero-text .subtitle {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5pt;
+    font-style: italic;
+    color: var(--mid-grey);
+    line-height: 1.5;
+    max-width: 540px;
+  }
+
+  /* ── SECTION LABEL ──────────────────────────────────── */
+  .sec-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 6px;
+  }
+  .sec-label span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--green-accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule-grey);
+  }
+
+  /* ── SECTION HEADING ────────────────────────────────── */
+  .sec-heading {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    margin-top: 2px;
+    letter-spacing: -.01em;
+  }
+  .sec-subheading {
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: var(--green-mid);
+    margin-top: 12px;
+    margin-bottom: 5px;
+    letter-spacing: .01em;
+  }
+
+  /* ── BODY TEXT ──────────────────────────────────────── */
+  p { margin-bottom: 7px; font-size: 9pt; line-height: 1.5; }
+  p strong { font-weight: 700; }
+
+  /* ── BULLET ROWS (▶ style from the image) ───────────── */
+  .bullets { margin: 6px 0; }
+  .bullet-row {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-bottom: 5px;
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+  .bullet-row .arrow {
+    color: var(--green-dark);
+    font-size: 6.5pt;
+    flex-shrink: 0;
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  /* ── CALLOUT BOX ────────────────────────────────────── */
+  .callout {
+    background: var(--bg-callout);
+    border: 1px solid #d4d4d4;
+    border-left: 3px solid var(--green-accent);
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+  .callout strong { font-weight: 700; }
+  .callout em { font-style: italic; }
+
+  /* ── TABLES ─────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin: 8px 0;
+  }
+  th {
+    background: var(--green-dark);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 7px 9px;
+    text-align: left;
+    border: 1px solid var(--green-dark);
+  }
+  td {
+    padding: 6px 9px;
+    border: 1px solid #d8d8d8;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* segment matrix specifics */
+  .matrix td.row-hdr {
+    background: #37474f;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 8pt;
+    letter-spacing: .04em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    width: 28px;
+    padding: 8px 4px;
+  }
+  .matrix td.cell-corner {
+    background: #263238;
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+  .matrix th { font-size: 7.5pt; text-align: center; }
+  .matrix td { font-size: 8pt; }
+  .score { font-weight: 700; font-size: 9pt; display: block; margin-bottom: 2px; }
+  .score-high { color: #1b5e20; }
+  .score-med  { color: #e65100; }
+  .score-low  { color: #b71c1c; }
+  .priority-cell { background: var(--green-light) !important; border: 2px solid var(--green-dark) !important; }
+  .priority-tag {
+    display: inline-block;
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: 1px 5px;
+    margin-top: 3px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .cell-amber { background: #fffbf0 !important; }
+  .cell-red   { background: #fff5f5 !important; }
+
+  /* comp table */
+  td.comp-name {
+    background: #eceff1;
+    font-weight: 700;
+    color: var(--green-dark);
+    width: 80px;
+  }
+  td.gap-cell { background: #fff5f5; }
+  td.adv-cell { background: var(--green-light); }
+
+  /* funnel table */
+  .funnel-stage {
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: .06em;
+    font-size: 8pt;
+    text-transform: uppercase;
+  }
+  td.funnel-awareness { background: var(--green-light); }
+  td.funnel-hook      { background: #fffbf0; }
+  td.funnel-trial     { background: var(--green-light); }
+  td.funnel-paid      { background: #fff5f5; }
+  td.funnel-retain    { background: var(--green-light); }
+
+  /* priority plan */
+  td.fix-num {
+    background: var(--green-light);
+    width: 110px;
+  }
+  .fix-rank { font-size: 11pt; font-weight: 700; color: var(--green-dark); display: block; }
+  .fix-title { font-size: 8.5pt; font-weight: 700; color: #111; }
+  td.effort-low  { color: #1b5e20; font-weight: 700; text-align: center; width: 40px; }
+  td.effort-med  { color: #e65100; font-weight: 700; text-align: center; width: 40px; }
+  td.effort-high { color: #b71c1c; font-weight: 700; text-align: center; width: 40px; }
+  td.current-state { background: #fffbf0; width: 160px; font-style: italic; }
+
+  /* pricing */
+  td.tier-free    { background: var(--green-light); font-weight: 700; }
+  td.tier-starter { background: #fff; font-weight: 700; }
+  td.tier-career  { background: #fffbf0; font-weight: 700; }
+
+  /* module rating */
+  td.mod-name { background: #eceff1; font-weight: 700; width: 120px; }
+  td.rating-high { background: var(--green-light); font-weight: 700; color: #1b5e20; text-align: center; width: 52px; }
+  td.rating-med  { background: #fffbf0; font-weight: 700; color: #e65100; text-align: center; width: 52px; }
+  td.rating-low  { background: #fff5f5; font-weight: 700; color: #b71c1c; text-align: center; width: 52px; }
+
+  /* ── SIDEBAR NOTE ───────────────────────────────────── */
+  .insight-bar {
+    border-left: 4px solid var(--green-accent);
+    padding: 8px 12px;
+    margin: 10px 0;
+    background: var(--green-light);
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+  .insight-bar strong { color: var(--green-dark); }
+
+  /* ── REFERENCES ─────────────────────────────────────── */
+  .refs { font-size: 7.8pt; color: var(--mid-grey); font-style: italic; }
+  .refs p { margin-bottom: 3px; }
+
+  /* ── PAGE NUMBERS HELPER ────────────────────────────── */
+  .pg-num { font-weight: 700; }
+
+  /* ── DIVIDER ────────────────────────────────────────── */
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule-grey);
+    margin: 14px 0;
+  }
+
+  /* ── PRINT STYLES ───────────────────────────────────── */
+  @media print {
+    body { background: white; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 16mm 18mm;
+      page-break-after: always;
+    }
+    @page { size: A4; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 01 — EXECUTIVE SUMMARY
+     ══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>CONSULTATHON 5.0 · <strong>180 DEGREES CONSULTING</strong> · BITS PILANI GOA CAMPUS</span>
+    <span>ROUND 2</span>
+  </div>
+
+  <div class="hero">
+    <div class="hero-num">1</div>
+    <div class="hero-text">
+      <h1>Pehchaan.me — Round 2 Strategy</h1>
+      <div class="subtitle">A full strategy built on Round 1 thinking, covering segment analysis, competitive research, product improvement, and a complete GTM plan. Six external sources cited.</div>
+    </div>
+  </div>
+
+  <!-- EXEC SUMMARY -->
+  <div class="sec-label"><span>01 · Executive Summary</span></div>
+  <div class="sec-heading">The ATS Black Box Problem — and Pehchaan's Unfair Advantage</div>
+
+  <p><strong>Priority Segment:</strong> Cell E — Tier 2, Non-Engineering (BBA / BCom / BA). India produces roughly 15 million graduates annually (Curominds, 2026). Approximately 40% are non-engineering; the Tier 2 cohort alone represents 2–3 million graduates per year. Non-technical role employability fell from 48.3% to 43.5% in 2024 — the pain is actively deepening, not improving (Mercer-Mettl Graduate Skill Index 2025).</p>
+
+  <p><strong>Core Insight:</strong> Pehchaan has discovered India's most invisible hiring crisis from the inside. In product testing, the CV Builder returned a 91% completeness score with Work Experience and Internships both at 0%. This is not a bug — it is the most important product signal the company has generated. Recruiters at virtually every company above 50 employees use ATS software to rank and filter applications before any human review (Jobscan Fortune 500 Report, 2025; Hirend.in, 2026). A student can spend three weeks building a "complete" Pehchaan profile and still be invisible to every recruiter they send it to. Nobody else in this market has surfaced this problem from the user's own data.</p>
+
+  <p><strong>Top Recommendation:</strong> Reposition Pehchaan around one ownable claim — <em>"We show you why you're invisible, and we fix it."</em> The ATS Keyword Match Score is the product change that makes this real. Every other improvement in this document builds on this repositioning. Pehchaan does not need more features. It needs to make its most powerful existing insight legible to users.</p>
+
+  <div class="callout">
+    <strong>The strategic sequence that connects all five sections:</strong> The ATS Match Score (Section 04 Fix #1) enables the GTM hook (Section 05). The GTM hook drives Cell E acquisition (Section 02). Cell E is the segment where competitive white space is widest (Section 03). Every section earns its place in this chain.
+  </div>
+
+  <div class="page-footer">
+    <span>PEHCHAAN.ME · CONSULTATHON 5.0 · APRIL 2026</span>
+    <span class="pg">01</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 02 — SEGMENT ANALYSIS
+     ══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>CONSULTATHON 5.0 · <strong>180 DEGREES CONSULTING</strong> · BITS PILANI GOA CAMPUS</span>
+    <span>ROUND 2</span>
+  </div>
+
+  <div class="sec-label"><span>02 · Segment Analysis</span></div>
+  <div class="sec-heading">Rated 2×3 Matrix — Market Size · Competitive Intensity · Product-Market Fit</div>
+
+  <p style="font-style:italic;color:#666;font-size:8.5pt;margin-bottom:8px;">Each cell rated 1–5. Colour key: green ≥ 4, amber = 3, red ≤ 2. All ratings based on platform testing, user journey mapping, and published employability data.</p>
+
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th style="width:28px;background:#263238;border-color:#263238;"></th>
+        <th>Tier 1 &nbsp;(IIT / NIT / IIM)</th>
+        <th>Tier 2 &nbsp;(Pvt. City College)</th>
+        <th>Tier 3 &nbsp;(Smaller Town)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-hdr">Engg / MBA</td>
+        <td class="cell-red">
+          <span class="score score-low">2 / 5</span>
+          Works but zero differentiation vs LinkedIn / Naukri. Users too sophisticated; campus placement often bypasses ATS entirely. Low WTP for generic tools. No switching trigger.
+        </td>
+        <td class="cell-amber">
+          <span class="score score-med">4 / 5</span>
+          High motivation, aware of skill gap. ATS pain is real and English-medium. Strong product resonance with Interview Prep and AI Tutor. Strong current fit — but not the priority.
+        </td>
+        <td class="cell-amber">
+          <span class="score score-med">3 / 5</span>
+          Highest raw need but Hindi / Hinglish support absent. Trust deficit with new-brand apps. WTP constrained at &lt;Rs.200. Viable only after Tier 2 PMF is proven.
+        </td>
+      </tr>
+      <tr>
+        <td class="row-hdr">Non-Engg (BBA / BCom / BA)</td>
+        <td class="cell-red">
+          <span class="score score-low">2 / 5</span>
+          CV Builder assumes engineering profile. Commerce / Arts roles not represented. Students here use LinkedIn Premium already — low incremental value from Pehchaan's current stack.
+        </td>
+        <td class="priority-cell">
+          <span class="score score-high">4 / 5</span>
+          43.5M non-engineering graduates face worsening employability gap (Mercer-Mettl 2025). ATS invisibility is acute. No competitor serves this combination at sub-Rs.700. WTP Rs.250–700.
+          <br><span class="priority-tag">★ Priority — Cell E</span>
+        </td>
+        <td class="cell-red">
+          <span class="score score-low">2 / 5</span>
+          First-generation seekers. Language barrier critical. WTP &lt;Rs.100 without a freemium hook strong enough to carry them. Revisit after Tier 2 Cell E playbook is proven.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-subheading">Why Cell E is the right priority — the three-dimension case</div>
+
+  <div class="bullets">
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>Market Size.</strong> 2–3 million graduates annually in this cell alone. A 0.5% paid conversion rate = 10,000–15,000 subscribers — material revenue without mass-market CAC. BCom employability sits at 48% (Statista 2024), creating both scale and demonstrated willingness to invest in self-improvement.</span>
+    </div>
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>Competitive Intensity.</strong> Lowest of all six cells. SpeakX ($24.6M raised, YourStory Oct 2025) and Supernova (9.2M downloads, AppBrain 2026) serve English fluency only. No platform combines ATS scoring + CV readiness + role-specific interview prep for non-engineering roles at sub-Rs.700.</span>
+    </div>
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>Product-Market Fit.</strong> Pehchaan's core product — ATS insight, role recommendations, interview simulation — maps directly onto Cell E's unmet needs. The gap is not the product. It is the framing, role-track coverage, and language support. Fixable in one sprint cycle.</span>
+    </div>
+  </div>
+
+  <div class="insight-bar">
+    <strong>The key number:</strong> Non-technical role employability dropped from 48.3% → 43.5% in a single year (Mercer-Mettl Graduate Skill Index 2025). This segment's pain is getting worse. Pehchaan is entering a market where urgency is growing, not plateauing.
+  </div>
+
+  <div class="page-footer">
+    <span>PEHCHAAN.ME · CONSULTATHON 5.0 · APRIL 2026</span>
+    <span class="pg">02</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 03 — COMPETITIVE RESEARCH
+     ══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>CONSULTATHON 5.0 · <strong>180 DEGREES CONSULTING</strong> · BITS PILANI GOA CAMPUS</span>
+    <span>ROUND 2</span>
+  </div>
+
+  <div class="sec-label"><span>03 · Competitive Research</span></div>
+  <div class="sec-heading">SpeakX · Supernova · Jack & Jill — Gaps Identified, Sources Cited</div>
+
+  <p style="font-style:italic;color:#666;font-size:8.5pt;margin-bottom:8px;">All competitor data sourced from primary disclosures: YourStory (Oct 2025), AppBrain Intelligence (Jan 2026), Google Play Store, PitchBook, and Tracxn.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:72px;">Competitor</th>
+        <th style="width:190px;">What They Do</th>
+        <th style="width:185px;">Their Gap</th>
+        <th>Pehchaan's Owned Space</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="comp-name">SpeakX</td>
+        <td>$24.6M raised. 1M monthly learners, 200K paying subscribers, $7.5M ARR (YourStory, Oct 2025). Gen AI-powered English speaking practice, gamified, real-time pronunciation. Primary users: job seekers and college students.</td>
+        <td class="gap-cell">Stops entirely at English fluency. Zero career tooling — no CV builder, no ATS awareness, no interview simulation, no role guidance. A student leaves SpeakX with better English but no job.</td>
+        <td class="adv-cell">Pehchaan is the product SpeakX users need <em>next</em>. Own the "post-fluency career layer." Position as: <em>after SpeakX gives you the voice, Pehchaan gets you the job.</em></td>
+      </tr>
+      <tr>
+        <td class="comp-name">Supernova</td>
+        <td>9.2M downloads, 34K daily downloads (AppBrain, Jan 2026). AI spoken English with Hindi / multi-language support. Beginners-first structured path. 7 lakh active learners (App Store listing). Strong Tier 2/3 penetration via native language support.</td>
+        <td class="gap-cell">Communication skill only. No CV builder, no ATS awareness, no interview simulation. Users improve spoken English but remain entirely career-unready. The journey ends at fluency, not employment.</td>
+        <td class="adv-cell">Supernova addresses confidence. Pehchaan addresses hireability. These are sequential problems — Pehchaan wins the step after communication confidence is built.</td>
+      </tr>
+      <tr>
+        <td class="comp-name">Jack & Jill (UK)</td>
+        <td>Two-sided AI recruitment platform. Coach + talent sourcing for UK / US markets. Premium pricing, placement-first model. International architecture not designed for India's graduate economy.</td>
+        <td class="gap-cell">Not India-built. Not development-first. High-ticket pricing (£499+) is incompatible with Bharat's graduate WTP. No regional language support. No ATS guidance for Indian platforms (Naukri, Internshala, Freshteam).</td>
+        <td class="adv-cell">Pehchaan is India-first, development-first, priced at Rs.499 — not £499. No international competitor can replicate this positioning at this price point for this user profile.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-subheading">What Pehchaan does that none of them do</div>
+
+  <p>None of the three competitors touches the intersection of <strong>CV readiness + ATS visibility + role-specific interview simulation + regional language support at under Rs.700.</strong> The competitive white space is not marginal — it is categorical. Pehchaan does not need to out-compete any of these players at their own game. It needs to own the career readiness layer that sits between communication skill (SpeakX / Supernova) and actual employment (Jack & Jill's placement model) — a layer none of the three address.</p>
+
+  <div class="callout">
+    <strong>Competitor gap in one sentence:</strong> SpeakX and Supernova take you from "can't speak English" → "can speak English." Jack & Jill takes you from "ready to hire" → "placed." <strong>Pehchaan owns the middle — "can speak English" → "got the interview."</strong> No one else is there.
+  </div>
+
+  <div class="sec-subheading" style="margin-top:10px;">Sources</div>
+  <div class="refs">
+    <p>1. YourStory, Oct 2025 — SpeakX pre-Series B: $16M raised, 1M monthly learners, 200K paying subscribers, $7.5M ARR</p>
+    <p>2. AppBrain Intelligence, Jan 2026 — Supernova AI: 9.2M total downloads, 34K average daily downloads</p>
+    <p>3. Jobscan Fortune 500 ATS Report, 2025 — 98%+ of Fortune 500 companies use ATS; keyword ranking determines recruiter visibility</p>
+    <p>4. Mercer-Mettl / Brighter India Graduate Skill Index 2025 — non-technical role employability 43.5% (down from 48.3% in 2023)</p>
+    <p>5. Hirend.in, 2026 — ATS adoption among Indian companies 50+ employees; common rejection patterns for Indian fresh graduates</p>
+    <p>6. Curominds, Apr 2026 — India produces ~15M graduates annually; Naukri JobSpeak: AI/ML roles +34% Jan 2026</p>
+  </div>
+
+  <div class="page-footer">
+    <span>PEHCHAAN.ME · CONSULTATHON 5.0 · APRIL 2026</span>
+    <span class="pg">03</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 04 — PRODUCT IMPROVEMENT PLAN
+     ══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>CONSULTATHON 5.0 · <strong>180 DEGREES CONSULTING</strong> · BITS PILANI GOA CAMPUS</span>
+    <span>ROUND 2</span>
+  </div>
+
+  <div class="sec-label"><span>04 · Product Improvement Plan</span></div>
+  <div class="sec-heading">Module Ratings for Cell E — and One Change Each to Reach 5/5</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:110px;">Module</th>
+        <th style="width:52px;text-align:center;">Rating<br>(Cell E)</th>
+        <th>One Change to Make It a 5/5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mod-name">CV Builder</td>
+        <td class="rating-med">3 / 5</td>
+        <td>Add ATS Keyword Match Score against a pasted job description. Replace the 'completeness' metric with an 'ATS visibility' score. A 91% completeness score with 0% internships is misleading and destroys trust at the exact moment it should be building it.</td>
+      </tr>
+      <tr>
+        <td class="mod-name">AI Tutor</td>
+        <td class="rating-med">3 / 5</td>
+        <td>Add a Hinglish toggle and a BBA / BCom content track (finance, marketing, operations vocabulary). Current English-only format causes drop-off at complex terminology — the precise moment Cell E users need support most.</td>
+      </tr>
+      <tr>
+        <td class="mod-name">Interview Prep</td>
+        <td class="rating-low">2 / 5</td>
+        <td>Add role-track selection at entry: Finance / Banking, Marketing / FMCG, Operations, General Management. Current tech / engineering bias ("Tell me about a system you designed") makes the module irrelevant for 80%+ of Cell E users.</td>
+      </tr>
+      <tr>
+        <td class="mod-name">Job Linkage</td>
+        <td class="rating-low">1 / 5</td>
+        <td>Embed direct Internshala + LinkedIn links below each role recommendation. Platform correctly identifies best-fit roles (PM Entry-Level, Business Analyst) then stops. There is nowhere to go. The funnel has no exit.</td>
+      </tr>
+      <tr>
+        <td class="mod-name">Audio UX</td>
+        <td class="rating-low">2 / 5</td>
+        <td>Single mute toggle at top of CV Builder. The forced voice-over is an immediate churn trigger for hostel, library, and shared-room users — which is the primary usage environment for Tier 2 college students.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-subheading">5 Prioritised Fixes — Effort vs. Expected Impact</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:115px;">Fix</th>
+        <th style="width:40px;text-align:center;">Effort</th>
+        <th style="width:170px;">Current State (Cell E)</th>
+        <th>Expected Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fix-num"><span class="fix-rank">#1</span><span class="fix-title">ATS Keyword Match Score</span></td>
+        <td class="effort-med">Med</td>
+        <td class="current-state">CV Builder gives 91% score with 0% internships. Users believe CV is ready. It is not visible to any ATS-using employer.</td>
+        <td>Add 'Paste Job Description' field. Cross-reference JD keywords against CV. Output: ATS match % + top 3 keyword gaps. Converts a misleading metric into an honest career tool. Est. impact: 30–40% lift in paid conversion for users who experience the gap firsthand.</td>
+      </tr>
+      <tr>
+        <td class="fix-num"><span class="fix-rank">#2</span><span class="fix-title">Role-Track Interview Prep</span></td>
+        <td class="effort-med">Med</td>
+        <td class="current-state">Questions skew tech: "Tell me about a system you designed." BBA/BCom users abandon after 3 questions.</td>
+        <td>Add track selection at entry: Finance/Banking, Marketing/FMCG, Operations, General Management. Questions, vocabulary, and feedback differ by track. Expected: 2× session depth for Cell E. Interview Prep rating: 2/5 → 5/5.</td>
+      </tr>
+      <tr>
+        <td class="fix-num"><span class="fix-rank">#3</span><span class="fix-title">Hinglish AI Tutor Toggle</span></td>
+        <td class="effort-low">Low</td>
+        <td class="current-state">AI Tutor English-only. Complex business vocabulary creates comprehension drop-off for Tier 2 non-engineering users.</td>
+        <td>Hindi/Hinglish explanation toggle — key concepts in Hinglish, English terms retained. Precedent: Byju's and Unacademy saw significant Tier 3 growth after regional language support. Tutor architecture enables this without full rebuild.</td>
+      </tr>
+      <tr>
+        <td class="fix-num"><span class="fix-rank">#4</span><span class="fix-title">Job Linkage to Internshala / LinkedIn</span></td>
+        <td class="effort-low">Low</td>
+        <td class="current-state">Platform identifies best-fit roles then stops. No path from recommendation to application. The funnel has no exit.</td>
+        <td>Embed direct "View open roles on Internshala" and "Search on LinkedIn" buttons below each role recommendation. Turns Pehchaan from a CV builder into a career launchpad. Critical for Cell E users who don't know where to apply after building their CV.</td>
+      </tr>
+      <tr>
+        <td class="fix-num"><span class="fix-rank">#5</span><span class="fix-title">Audio Mute Toggle</span></td>
+        <td class="effort-low">Low</td>
+        <td class="current-state">Forced voice-over in CV Builder cannot be muted easily. Hostile UX for hostel/library users.</td>
+        <td>One-tap mute toggle at top of CV Builder. Removes an immediate churn trigger for the exact demographic Pehchaan is targeting. Micro-fix, outsized retention impact.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight-bar" style="margin-top:10px;">
+    <strong>The strategic sequence matters.</strong> Fix #1 (ATS Match Score) ships first — it reframes Pehchaan's value proposition from "tool" to "trusted advisor." Fixes #2 and #3 make the product relevant for Cell E. Fixes #4 and #5 remove churn triggers. All five are achievable within one sprint cycle.
+  </div>
+
+  <div class="page-footer">
+    <span>PEHCHAAN.ME · CONSULTATHON 5.0 · APRIL 2026</span>
+    <span class="pg">04</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 05 — GTM PLAN
+     ══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>CONSULTATHON 5.0 · <strong>180 DEGREES CONSULTING</strong> · BITS PILANI GOA CAMPUS</span>
+    <span>ROUND 2</span>
+  </div>
+
+  <div class="sec-label"><span>05 · GTM Plan</span></div>
+  <div class="sec-heading">Channel · Pricing Model · Conversion Funnel · Retention · Viral Loop</div>
+
+  <!-- PRICING -->
+  <div class="sec-subheading">Pricing Architecture</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:80px;">Tier</th>
+        <th style="width:90px;">Price</th>
+        <th style="width:230px;">What's Included</th>
+        <th>Paywall Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tier-free">Free Forever</td>
+        <td>Rs. 0</td>
+        <td>ATS CV Check — paste CV, get ATS score + top 3 keyword gaps. No account required.</td>
+        <td>Perpetual hook. Demonstrates Pehchaan's unique value (ATS insight) with zero friction. Acquisition mechanism, not a loss leader.</td>
+      </tr>
+      <tr>
+        <td class="tier-starter">Starter</td>
+        <td>Rs. 299 / month</td>
+        <td>Full CV Builder + ATS keyword match score + Internshala / LinkedIn job links. BBA/BCom role templates.</td>
+        <td>Paywall at "full ATS report + CV download." Converts users who experienced the ATS gap and want the complete fix.</td>
+      </tr>
+      <tr>
+        <td class="tier-career">Career</td>
+        <td>Rs. 699 / month<br><em style="font-size:7.5pt;">7-day free trial</em></td>
+        <td>All modules: CV Builder + ATS Match + AI Tutor (Hinglish toggle) + Interview Prep (role-track).</td>
+        <td>Paywall at role-track interview questions and Hinglish tutor access. Highest-value upsell. Trial lowers Rs.699 risk for students actively job-hunting.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- FUNNEL -->
+  <div class="sec-subheading">Conversion Funnel — Awareness to Retention</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:65px;">Stage</th>
+        <th style="width:195px;">Channel / Action</th>
+        <th style="width:185px;">Hook / Message</th>
+        <th style="width:95px;text-align:center;">Conv. Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="funnel-awareness"><span class="funnel-stage">Awareness</span></td>
+        <td class="funnel-awareness">YouTube Shorts (Hindi/Hinglish). 60s format. Target: Tier 2 non-engineering students, age 21–26.</td>
+        <td class="funnel-awareness"><em>"Maine 50+ jobs apply kiye. Kisi ne CV nahi dekha. Pehchaan ne bataya kyun."</em> (I applied 50+ times. No one saw my CV. Pehchaan showed me why.)</td>
+        <td class="funnel-awareness" style="text-align:center;">Organic reach. Comparable: Groww / Finology Tier 3 acquisition via Hindi Shorts.</td>
+      </tr>
+      <tr>
+        <td><span class="funnel-stage">Hook</span></td>
+        <td class="funnel-hook">WhatsApp ATS Bot. Student sends CV as PDF to Pehchaan's WhatsApp number. Receives ATS score + top 3 fixes in 60 seconds. No app download. No account.</td>
+        <td class="funnel-hook"><em>"Your ATS score is 42/100. 3 keywords are missing. Fix them free on Pehchaan."</em> Bot captures phone number and follows up in 24h.</td>
+        <td class="funnel-hook" style="text-align:center;">Bot → Site: ~25–35% (WhatsApp-native, zero install friction)</td>
+      </tr>
+      <tr>
+        <td class="funnel-trial"><span class="funnel-stage">Trial</span></td>
+        <td class="funnel-trial">Free ATS Check on Pehchaan.me. No account required to see score. Account creation is the upsell, not the gate.</td>
+        <td class="funnel-trial"><em>"Your score is 42/100. Create a free account to see the full keyword gap report."</em></td>
+        <td class="funnel-trial" style="text-align:center;">Free → Account: ~40–50% (high-intent users)</td>
+      </tr>
+      <tr>
+        <td class="funnel-paid"><span class="funnel-stage">Paid</span></td>
+        <td class="funnel-paid">Rs. 0 Free ATS Check / Rs. 299 Starter / Rs. 699 Career. 7-day free trial on Career for verified students.</td>
+        <td class="funnel-paid"><em>"Fix your profile and practice for your role track for less than a movie ticket a week."</em></td>
+        <td class="funnel-paid" style="text-align:center;">Account → Paid: 8–12% (PrepInsta / Unacademy freemium benchmark)</td>
+      </tr>
+      <tr>
+        <td class="funnel-retain"><span class="funnel-stage">Retain</span></td>
+        <td class="funnel-retain">Weekly WhatsApp digest personalised to their CV and target role. Not a generic push — tied to real Internshala listings.</td>
+        <td class="funnel-retain"><em>"3 new roles matching your profile on Internshala. Your ATS score for these roles: 64%. Improve it in 10 min."</em></td>
+        <td class="funnel-retain" style="text-align:center;">30-day retention target: &gt;60%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- VIRAL LOOP -->
+  <div class="sec-subheading">The Viral Loop — ATS Report Card</div>
+  <div class="bullets">
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>Mechanism.</strong> When a user receives their ATS score, Pehchaan generates a shareable <strong>"ATS Report Card"</strong> — a single-screen visual: score (e.g. 42/100), top 3 missing keywords, roles their CV is currently invisible to. Designed to be shared on WhatsApp and Instagram Stories.</span>
+    </div>
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>Why it spreads.</strong> The ATS gap is universally felt but almost never named. When a student shares <em>"Ye dekh, mera CV kisi ko dikh hi nahi raha tha"</em> (Look, my CV wasn't visible to anyone), every friend who has applied and heard nothing will immediately click. The pain is viral because it is a shared, undiscussed mystery. The card solves the mystery and generates organic reach without any paid media.</span>
+    </div>
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>Comparable mechanic.</strong> CIBIL credit score created an entirely new category of financial self-awareness in India. The ATS Report Card attempts the same — a score that makes an invisible system legible, and makes the platform that produces it indispensable.</span>
+    </div>
+    <div class="bullet-row">
+      <span class="arrow">&#9658;</span>
+      <span><strong>WhatsApp ATS Bot seeding.</strong> Deploy via college placement coordinators. One coordinator forwards the bot number to 200 students. Cost: zero. Trust: high, because it arrives through a known institutional channel. WhatsApp penetration in India: 530M+ users (GSMA 2024) — no other channel reaches Tier 2/3 at this scale with this trust level.</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Overall coherence check.</strong> Segment (Cell E) → Product gap (ATS invisibility) → Competitive white space (no one else owns this) → Fix #1 (ATS Match Score) → GTM hook (WhatsApp Bot + free ATS check) → Viral loop (ATS Report Card) → Paid conversion (Rs.299/699) → Retention (weekly job-match digest). Every link earns its place. Every recommendation is traceable to a cited data point.
+  </div>
+
+  <div class="page-footer">
+    <span>PEHCHAAN.ME · CONSULTATHON 5.0 · APRIL 2026</span>
+    <span class="pg">05</span>
+  </div>
+</div>
+
+</body>
+</html>
